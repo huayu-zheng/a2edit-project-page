@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A2-Edit: Precise Reference-Guided Image Editing of Arbitrary Objects and Ambiguous Masks"
+    />
+    <title>A2-Edit</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav">
+        <a class="brand" href="#">A<sup>2</sup>-Edit</a>
+        <div class="nav-links">
+          <a href="#method">Method</a>
+          <a href="#results">Results</a>
+          <a href="#good-cases">Good Cases</a>
+          <a href="#citation">Citation</a>
+        </div>
+      </nav>
+
+      <section class="hero-content">
+        <p class="eyebrow">Reference-Guided Image Editing</p>
+        <h1>A<sup>2</sup>-Edit</h1>
+        <p class="subtitle">
+          Precise reference-guided image editing of arbitrary objects and
+          ambiguous masks.
+        </p>
+        <p class="summary">
+          A unified inpainting framework that replaces target regions with
+          reference objects across diverse categories while remaining robust to
+          coarse user-provided masks.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="https://arxiv.org/pdf/2603.10685" target="_blank" rel="noreferrer">
+            arXiv Paper
+          </a>
+          <a class="button" href="assets/paper/A_Square_Edit.pdf" target="_blank" rel="noreferrer">
+            Local PDF
+          </a>
+          <a class="button disabled" href="#" aria-disabled="true">Code Coming Soon</a>
+          <a class="button disabled" href="#" aria-disabled="true">Dataset Coming Soon</a>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="section teaser-section" aria-labelledby="teaser-title">
+        <div class="section-heading">
+          <p class="eyebrow">Teaser</p>
+          <h2 id="teaser-title">Arbitrary-object editing with coarse masks</h2>
+        </div>
+        <figure class="pdf-figure wide">
+          <img src="assets/figures/teaser.png" alt="A2-Edit teaser results across object categories" />
+          <figcaption>
+            A<sup>2</sup>-Edit supports a broad range of object categories,
+            including garments, portraits, pets, shoes, furniture, vehicles, and
+            multi-turn editing scenarios.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section compact" aria-labelledby="abstract-title">
+        <div class="section-heading">
+          <p class="eyebrow">Abstract</p>
+          <h2 id="abstract-title">A unified framework for practical image editing</h2>
+        </div>
+        <p class="abstract">
+          We propose <strong>A<sup>2</sup>-Edit</strong>, a unified inpainting
+          framework for arbitrary object categories, which allows users to
+          replace any target region with a reference object using only a coarse
+          mask. To address the issues of severe homogenization and limited
+          category coverage in existing datasets, we construct a large-scale,
+          multi-category dataset <strong>UniEdit-500K</strong>, which includes 8
+          major categories, 209 fine-grained subcategories, and a total of
+          500,104 image pairs. Such rich category diversity poses new challenges
+          for the model, requiring it to automatically learn semantic
+          relationships and distinctions across categories. To this end, we
+          introduce the <strong>Mixture of Transformer</strong> module, which
+          performs differentiated modeling of various object categories through
+          dynamic expert selection, and further enhances cross-category semantic
+          transfer and generalization through collaboration among experts. In
+          addition, we propose a
+          <strong>Mask Annealing Training Strategy</strong> (MATS) that
+          progressively relaxes mask precision during training, reducing the
+          model's reliance on accurate masks and improving robustness across
+          diverse editing tasks. Extensive experiments on benchmarks such as
+          VITON-HD and AnyInsertion demonstrate that A<sup>2</sup>-Edit
+          consistently outperforms existing approaches across all metrics,
+          providing a new and efficient solution for arbitrary object editing.
+          Code and dataset will be released upon publication.
+        </p>
+        <div class="stats">
+          <div>
+            <strong>500,104</strong>
+            <span>Image pairs</span>
+          </div>
+          <div>
+            <strong>8</strong>
+            <span>Major categories</span>
+          </div>
+          <div>
+            <strong>209</strong>
+            <span>Subcategories</span>
+          </div>
+          <div>
+            <strong>1024</strong>
+            <span>Training resolution</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="method" aria-labelledby="method-title">
+        <div class="section-heading">
+          <p class="eyebrow">Method</p>
+          <h2 id="method-title">Mixture of Transformers with  Mask Annealing Training Strategy</h2>
+        </div>
+        <figure class="pdf-figure">
+          <img src="assets/figures/figure2_pipeline.png" alt="Overview of the A2-Edit pipeline" />
+          <figcaption>Overview of the A<sup>2</sup>-Edit framework. Our architecture takes a reference image, target image, and user mask as core inputs, encodes them into a unified feature space, and feeds the fused features into Mixture-of-Transformers (MoT) module. The MoT Block (MoTB) denotes an expert-specific Transformer block embedded within the attention and feed-forward layers. The model then dynamically routes features to specialized experts for differentiated modeling. Model is trained via Mask Annealing Training Strategy (MATS), a three-stage training process. Final outputs are decoded by a VAE decoder for high-fidelity results.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section" id="results" aria-labelledby="results-title">
+        <div class="section-heading">
+          <p class="eyebrow">Results</p>
+          <h2 id="results-title">Qualitative comparison</h2>
+        </div>
+        <figure class="pdf-figure">
+          <img src="assets/figures/figure4_quality.png" alt="Qualitative comparison with existing image editing methods" />
+          <figcaption>
+            Comparison with MimicBrush, FLUX.1-Kontext, ACE++, and
+            Insert Anything.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section" aria-labelledby="tables-title">
+        <div class="section-heading">
+          <p class="eyebrow">Quantitative Results</p>
+          <h2 id="tables-title">Benchmark and UniEdit evaluation</h2>
+        </div>
+
+        <article class="table-panel">
+          <h3>
+            Table 1. Quantitative comparison with existing image editing methods
+          </h3>
+          <p>
+            Evaluations on VTON-HD and AnyInsertion. Higher DINO-I and CLIP-I
+            scores are better, while lower LPIPS values are preferred.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th rowspan="3">Method</th>
+                  <th colspan="6">VTON-HD</th>
+                  <th colspan="6">AnyInsertion</th>
+                </tr>
+                <tr>
+                  <th colspan="3">Fine Mask</th>
+                  <th colspan="3">Rough Mask</th>
+                  <th colspan="3">Fine Mask</th>
+                  <th colspan="3">Rough Mask</th>
+                </tr>
+                <tr>
+                  <th>DINO-I</th><th>CLIP-I</th><th>LPIPS</th>
+                  <th>DINO-I</th><th>CLIP-I</th><th>LPIPS</th>
+                  <th>DINO-I</th><th>CLIP-I</th><th>LPIPS</th>
+                  <th>DINO-I</th><th>CLIP-I</th><th>LPIPS</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>FLUX.1-Fill</td><td>58.59</td><td>72.59</td><td>0.1241</td><td>46.18</td><td>69.04</td><td>0.1509</td><td>50.37</td><td>66.06</td><td>0.1962</td><td>43.57</td><td>62.89</td><td>0.2673</td></tr>
+                <tr><td>AnyDoor</td><td>59.18</td><td>72.54</td><td>0.1270</td><td>45.99</td><td>69.38</td><td>0.1587</td><td>48.15</td><td>65.01</td><td>0.2070</td><td>42.47</td><td>60.67</td><td>0.2854</td></tr>
+                <tr><td>MimicBrush</td><td>58.99</td><td>73.01</td><td>0.1022</td><td>49.13</td><td>68.54</td><td>0.1479</td><td>50.29</td><td>68.88</td><td>0.1878</td><td>47.89</td><td>65.13</td><td>0.2011</td></tr>
+                <tr><td>FLUX.1-Kontext</td><td>60.09</td><td>79.44</td><td>0.0800</td><td>56.11</td><td>77.91</td><td>0.0972</td><td>59.49</td><td>74.70</td><td>0.1094</td><td>54.15</td><td>74.05</td><td>0.1384</td></tr>
+                <tr><td>ACE++</td><td>62.33</td><td>78.00</td><td>0.0767</td><td>58.78</td><td>78.33</td><td>0.0813</td><td>57.69</td><td>74.33</td><td>0.1241</td><td>56.44</td><td>73.80</td><td>0.1327</td></tr>
+                <tr><td>Insert Anything</td><td>62.15</td><td>79.96</td><td>0.0728</td><td>60.87</td><td>78.22</td><td>0.0809</td><td>60.90</td><td>76.11</td><td>0.0978</td><td>60.50</td><td>75.98</td><td>0.0992</td></tr>
+                <tr class="ours"><td>A<sup>2</sup>-Edit (Ours)</td><td>64.07</td><td>81.53</td><td>0.0677</td><td>63.79</td><td>80.19</td><td>0.0685</td><td>61.67</td><td>77.45</td><td>0.0909</td><td>61.73</td><td>77.27</td><td>0.0903</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="table-panel">
+          <h3>Table 2. Quantitative comparison on the UniEdit test set</h3>
+          <p>
+            Evaluations on the UniEdit test set. Higher VLM scores are better, while lower FID values are preferred.
+          </p>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th rowspan="3">Method</th>
+                  <th colspan="10">UniEdit</th>
+                </tr>
+                <tr>
+                  <th colspan="5">Fine Mask</th>
+                  <th colspan="5">Rough Mask</th>
+                </tr>
+                <tr>
+                  <th>DINO-I</th><th>CLIP-I</th><th>LPIPS</th><th>FID</th><th>VLM</th>
+                  <th>DINO-I</th><th>CLIP-I</th><th>LPIPS</th><th>FID</th><th>VLM</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>FLUX.1-Fill</td><td>45.61</td><td>63.69</td><td>0.2519</td><td>93.70</td><td>42.7</td><td>40.09</td><td>61.58</td><td>0.3739</td><td>128.91</td><td>26.3</td></tr>
+                <tr><td>AnyDoor</td><td>46.76</td><td>64.23</td><td>0.2534</td><td>92.19</td><td>41.0</td><td>40.42</td><td>61.39</td><td>0.3623</td><td>120.80</td><td>28.3</td></tr>
+                <tr><td>MimicBrush</td><td>50.02</td><td>68.56</td><td>0.2133</td><td>86.23</td><td>47.7</td><td>45.07</td><td>64.36</td><td>0.2871</td><td>100.54</td><td>36.3</td></tr>
+                <tr><td>FLUX.1-Kontext</td><td>53.47</td><td>73.99</td><td>0.1403</td><td>70.54</td><td>52.3</td><td>48.29</td><td>70.56</td><td>0.2091</td><td>80.94</td><td>54.0</td></tr>
+                <tr><td>ACE++</td><td>58.13</td><td>74.70</td><td>0.1164</td><td>62.30</td><td>76.0</td><td>56.68</td><td>73.66</td><td>0.1219</td><td>63.19</td><td>74.7</td></tr>
+                <tr><td>Insert Anything</td><td>56.22</td><td>74.87</td><td>0.1121</td><td>59.99</td><td>78.7</td><td>56.13</td><td>73.37</td><td>0.1243</td><td>61.48</td><td>75.0</td></tr>
+                <tr class="ours"><td>A<sup>2</sup>-Edit (Ours)</td><td>61.71</td><td>76.89</td><td>0.0898</td><td>57.72</td><td>82.3</td><td>62.28</td><td>77.45</td><td>0.0897</td><td>54.62</td><td>79.3</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="section" id="good-cases" aria-labelledby="good-title">
+        <div class="section-heading">
+          <p class="eyebrow">Good Cases</p>
+          <h2 id="good-title">Additional visual examples</h2>
+        </div>
+        <div class="good-grid">
+          <figure class="pdf-figure small">
+            <img src="assets/figures/figure7_good_case.png" alt="Figure 7 good case results" />
+            <figcaption>Results on the virtual try-on task. The first row shows the source images, the first column shows the reference images, and the remaining images are generated by our model.</figcaption>
+          </figure>
+          <figure class="pdf-figure small">
+            <img src="assets/figures/figure8_good_case.png" alt="Figure 8 good case results" />
+            <figcaption>Results on portraits and animals. The first three rows show human edits—including face swapping, portrait replacement, and hairstyle or color changes—where the model preserves stable identity features. The fourth row demonstrates similarly consistent results in animal face-swapping scenarios.</figcaption>
+          </figure>
+          <figure class="pdf-figure small">
+            <img src="assets/figures/figure9_good_case.png" alt="Figure 9 good case results" />
+            <figcaption>More results on inpainting tasks across different object categories.</figcaption>
+          </figure>
+          <figure class="pdf-figure small">
+            <img src="assets/figures/figure10_good_case.png" alt="Figure 10 good case results" />
+            <figcaption>Pet Results. Given different masks under a shared background, the model generates diverse poses of the same reference animal while accurately controlling position and shape.</figcaption>
+          </figure>
+          <figure class="pdf-figure small">
+            <img src="assets/figures/figure11_good_case.png" alt="Figure 11 good case results" />
+            <figcaption>Multi-step editing results. Each row represents one editing sequence, where the images in the middle correspond to the reference inputs provided at each editing step.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section compact" id="citation" aria-labelledby="citation-title">
+        <div class="section-heading">
+          <p class="eyebrow">Citation</p>
+          <h2 id="citation-title">BibTeX</h2>
+        </div>
+        <pre><code>@article{zheng20262,
+  title={A $\^{} 2$-Edit: Precise Reference-Guided Image Editing of Arbitrary Objects and Ambiguous Masks},
+  author={Zheng, Huayu and Li, Guangzhao and Zhao, Baixuan and Luo, Siqi and Jiang, Hantao and Zhai, Guangtao and Liu, Xiaohong},
+  journal={arXiv preprint arXiv:2603.10685},
+  year={2026}
+}</code></pre>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        A<sup>2</sup>-Edit project page. Paper:
+        <a href="https://arxiv.org/pdf/2603.10685" target="_blank" rel="noreferrer">arXiv:2603.10685</a>
+      </p>
+    </footer>
+  </body>
+</html>
