@@ -4,7 +4,7 @@ Static GitHub Pages site for:
 
 **A2-Edit: Precise Reference-Guided Image Editing of Arbitrary Objects and Ambiguous Masks**
 
-Paper: <https://arxiv.org/pdf/2603.10685>
+[ECCV 2026 proceedings](https://doi.org/10.1007/978-3-032-37010-5_38)
 
 ## Local Preview
 

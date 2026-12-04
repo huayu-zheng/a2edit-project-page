@@ -2,7 +2,9 @@
 
 **[Open the project website ↗](https://huayu-zheng.github.io/a2edit-project-page/)**
 
-Precise Reference-Guided Image Editing of Arbitrary Objects and Ambiguous Masks. [Read the paper on arXiv](https://arxiv.org/abs/2603.10685).
+Precise Reference-Guided Image Editing of Arbitrary Objects and Ambiguous Masks. Published in *Computer Vision – ECCV 2026*, LNCS 17007, pp. 689–707.
+
+[Springer proceedings](https://doi.org/10.1007/978-3-032-37010-5_38) · [Conference PDF](assets/paper/A_Square_Edit.pdf) · [ECCV conference page](https://eccv.ecva.net/virtual/2026/poster/4028)
 
 ## Preview locally
 
