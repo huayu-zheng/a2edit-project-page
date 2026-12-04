@@ -109,6 +109,7 @@ section[id] { scroll-margin-top: 1rem; }
 .authors sup, .affiliations sup { vertical-align: super; font-size: .65em; line-height: 0; }
 .affiliations { display: flex; flex-wrap: wrap; gap: .1rem .85rem; margin-top: .35rem; color: var(--muted); font-size: .79rem; line-height: 1.65; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.45rem; margin-top: 1.9rem; }
+.actions + .actions { margin-top: .8rem; }
 .action, .text-link, .figure-link { display: inline-flex; align-items: center; gap: .55em; font-weight: 650; text-decoration: none; }
 .action { padding: .72rem 1.2rem; border: 1px solid var(--green); border-radius: 2rem; font-size: .94rem; }
 .primary { color: white; background: var(--green); }
